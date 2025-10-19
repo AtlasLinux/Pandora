@@ -13,7 +13,7 @@ Outputs:
 Behavior:
   - Creates docs/ subdirs as needed.
   - Overwrites existing manifest.acl and index.acl.
-  - SHA256 is computed as lowercase hex using the project's src/sha256.c (built and run).
+  - SHA256 is computed as lowercase hex using the project's src/core/sha256.c (built and run).
   - Uses hardcoded release URL bases:
       Index base:  https://atlaslinux.github.io/pandora/
       Manifest pkg base: https://github.com/atlaslinux/pandora
@@ -27,7 +27,7 @@ import re
 from pathlib import Path
 from typing import Dict, List, Tuple, Optional
 
-# --- compute_sha256 replaced to compile and run ../src/sha256.c (which has main) ---
+# --- compute_sha256 replaced to compile and run ../src/core/sha256.c (which has main) ---
 SCRIPT_DIR = Path(__file__).resolve().parent
 SRC_SHA256_C = (SCRIPT_DIR / ".." / "src" / "sha256.c").resolve()
 TOOLS_DIR = SCRIPT_DIR / "tools"
@@ -67,7 +67,7 @@ def _find_local_pkg_by_name(pkg_name: str) -> Optional[Path]:
 
 def compute_sha256(path: Path) -> str:
     """
-    Compute sha256 by compiling and running ../src/sha256.c (which contains main).
+    Compute sha256 by compiling and running ../src/core/sha256.c (which contains main).
     If 'path' doesn't exist and looks like a URL or filename, attempt to locate the
     local package file (by basename) under the input directory before failing.
     """
