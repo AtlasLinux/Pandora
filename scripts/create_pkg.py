@@ -9,7 +9,7 @@ Usage:
 Behavior:
 - Expects a manifest.acl file at the top of <src_dir>.
 - Produces <out_root>/<name>/<ver>/<name>-<ver>.pkg
-- ALWAYS uses build/arch. If build/arch is missing, attempts to compile src/arch.c -> build/arch.
+- ALWAYS uses build/arch. If build/arch is missing, attempts to compile src/core/arch.c -> build/arch.
 - If compilation or arch invocation fails, the script exits with non-zero (no tar fallback).
 - Computes SHA256 and updates (or inserts) archive_sha256 in manifest.acl.
 """
@@ -75,17 +75,17 @@ def ensure_parent(path: Path) -> None:
 
 def arch_executable() -> Path:
     """
-    Return the Path to build/arch. If missing, attempt to compile src/arch.c into it.
+    Return the Path to build/arch. If missing, attempt to compile src/core/arch.c into it.
     If compilation fails, raise RuntimeError.
     """
     out_path = Path("build") / "arch"
     if out_path.is_file() and os.access(out_path, os.X_OK):
         return out_path
 
-    # attempt to build from src/arch.c
+    # attempt to build from src/core/arch.c
     src_c = Path("src") / "arch.c"
     if not src_c.is_file():
-        raise RuntimeError("build/arch not found and src/arch.c missing; cannot proceed")
+        raise RuntimeError("build/arch not found and src/core/arch.c missing; cannot proceed")
 
     out_dir = out_path.parent
     out_dir.mkdir(parents=True, exist_ok=True)
