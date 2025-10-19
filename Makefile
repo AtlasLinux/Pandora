@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -D_POSIX_C_SOURCE=200809L -DPANDORA -Iinclude -Wall -Wextra
-LDFLAGS = -L../../lib/libacl/build -L../../lib/libcurl/build -lacl -lcurl 
+LDFLAGS = -L../../lib/libacl/build -L../../lib/libcurl/build -lacl -lcurl -lssl -lcrypto
 
 BUILD_DIR = build
 SRC_DIR = src
