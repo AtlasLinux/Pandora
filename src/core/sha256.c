@@ -1,5 +1,5 @@
 /* sha256.c - small SHA-256 implementation (public-domain-style) */
-#include "sha256.h"
+#include "core/sha256.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
